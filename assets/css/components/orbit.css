@@ -1,0 +1,201 @@
+/* ============================================================
+   Hero Orbit System — Animated communication icon orbits
+   ------------------------------------------------------------
+   Tall curved SVG paths drawn behind the phone, with small
+   glowing glass nodes (communication icons) travelling
+   continuously along them via CSS Motion Path (offset-path).
+   No labels, no text, no cards — just moving icons on elegant
+   orbit lines. Premium Apple-style presentation.
+
+   NOTE: paths are TALL ellipses (ry > rx) so they trace the
+   phone's tall outline instead of hiding behind it. The
+   offset-path() strings below MUST match the SVG <path d="">
+   in index.html exactly.
+   ============================================================ */
+
+/* ---------- Stage wrapper (tilt target for parallax) ---------- */
+.orbit-tilt {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 560px;
+  height: 680px;
+  transform: translate(-50%, -50%);
+  transform-style: preserve-3d;
+  pointer-events: none;
+  z-index: 1;
+  /* Parallax tilt driven by JS via custom props (defaults = none) */
+  --rx: 0deg;
+  --ry: 0deg;
+  --orbit-scale: 1;
+  transform: translate(-50%, -50%) scale(var(--orbit-scale)) rotateX(var(--rx)) rotateY(var(--ry));
+  will-change: transform;
+}
+
+/* ---------- Orbit stage (holds SVG + nodes) ---------- */
+.orbit-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.orbit-stage__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* ---------- Visible orbit path lines ---------- */
+.orbit-path {
+  fill: none;
+  stroke: url(#orbitGradient);
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-dasharray: 3 9;
+  animation: orbit-flow linear infinite;
+  will-change: stroke-dashoffset;
+}
+
+.orbit-path--outer  { opacity: 0.40; animation-duration: 40s; }
+.orbit-path--middle { opacity: 0.50; animation-duration: 32s; animation-direction: reverse; }
+.orbit-path--inner  { opacity: 0.60; animation-duration: 24s; }
+
+@keyframes orbit-flow {
+  to { stroke-dashoffset: -240; }
+}
+
+/* ---------- Travelling nodes ---------- */
+.orbit-node {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 52px;
+  height: 52px;
+  /* Keep icons upright — do not rotate to follow path tangent */
+  offset-rotate: 0deg;
+  animation: orbit-travel linear infinite;
+  will-change: offset-distance;
+  z-index: 2;
+}
+
+/* Path definitions MUST match the SVG <path d="..."> exactly.
+   Tall ellipses (ry > rx) centred at (280, 340) in a 560×680 box. */
+.orbit-node--outer {
+  offset-path: path('M 512.9 398.1 A 240 320 14 1 1 47.1 281.9 A 240 320 14 1 1 512.9 398.1');
+  animation-duration: 28s;
+}
+.orbit-node--middle {
+  offset-path: path('M 465.5 279.7 A 195 265 -18 1 1 94.5 400.3 A 195 265 -18 1 1 465.5 279.7');
+  animation-duration: 22s;
+  animation-direction: reverse;
+}
+.orbit-node--inner {
+  offset-path: path('M 427.7 366.0 A 150 210 10 1 1 132.3 314.0 A 150 210 10 1 1 427.7 366.0');
+  animation-duration: 17s;
+}
+
+@keyframes orbit-travel {
+  from { offset-distance: 0%; }
+  to   { offset-distance: 100%; }
+}
+
+/* ---------- Glass node button ---------- */
+.orbit-node__btn {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(18, 18, 30, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  box-shadow:
+    0 10px 28px -8px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(124, 77, 255, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  color: #fff;
+}
+
+/* Soft glow halo behind each node */
+.orbit-node__btn::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(124, 77, 255, 0.40), transparent 68%);
+  z-index: -1;
+  filter: blur(7px);
+  animation: node-breathe 4s ease-in-out infinite;
+}
+
+/* Inner sheen */
+.orbit-node__btn::after {
+  content: '';
+  position: absolute;
+  top: 14%;
+  left: 22%;
+  width: 40%;
+  height: 26%;
+  border-radius: 50%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.35), transparent);
+  filter: blur(1px);
+  pointer-events: none;
+}
+
+.orbit-node__btn svg {
+  width: 22px;
+  height: 22px;
+  stroke: #fff;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 5px rgba(124, 77, 255, 0.65));
+}
+
+@keyframes node-breathe {
+  0%, 100% { opacity: 0.75; transform: scale(1); }
+  50%      { opacity: 1;    transform: scale(1.12); }
+}
+
+/* ---------- Responsive scaling ----------
+   Scale is tuned so the orbit rings stay wider than the phone
+   on every breakpoint, keeping nodes visible on the sides.
+   Phone widths: mobile 210px · sm 300px · lg 320px. */
+@media (max-width: 1023px) {
+  .orbit-tilt { --orbit-scale: 0.90; }
+}
+@media (max-width: 768px) {
+  .orbit-tilt { --orbit-scale: 0.74; }
+  .orbit-node { width: 46px; height: 46px; }
+  .orbit-node__btn svg { width: 19px; height: 19px; }
+}
+@media (max-width: 480px) {
+  .orbit-tilt { --orbit-scale: 0.66; }
+  .orbit-node { width: 42px; height: 42px; }
+  .orbit-node__btn svg { width: 17px; height: 17px; }
+}
+@media (max-width: 360px) {
+  .orbit-tilt { --orbit-scale: 0.60; }
+  .orbit-node { width: 38px; height: 38px; }
+  .orbit-node__btn svg { width: 15px; height: 15px; }
+}
+
+/* ---------- Reduced motion (Accessibility) ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .orbit-node,
+  .orbit-path {
+    animation: none !important;
+  }
+  /* Place nodes at fixed, evenly distributed positions */
+  .orbit-node--outer  { offset-distance: 0%; }
+  .orbit-node--middle { offset-distance: 33%; }
+  .orbit-node--inner  { offset-distance: 66%; }
+  .orbit-node__btn::before { animation: none !important; }
+}

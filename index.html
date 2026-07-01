@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChatLink</title>
+  <link rel="icon" href="https://res.cloudinary.com/dexgwwotq/image/upload/v1782839911/logo_wghmst.svg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.0/index.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5.0.0/index.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f3eeff', 100: '#e8dcff', 200: '#d1b9ff', 300: '#b896ff',
+              400: '#9e73ff', 500: '#7C4DFF', 600: '#6a3df0', 700: '#5a2fd1',
+              800: '#4a26ab', 900: '#3a1d86'
+            },
+            ink: '#0A0A12',
+            ink2: '#11111D',
+            ink3: '#1A1A2A'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['"Space Grotesk"', 'Inter', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="assets/css/main.css" />
+</head>
+
+<body class="antialiased">
+
+  <!-- SCROLL PROGRESS BAR -->
+  <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- PRELOADER -->
+  <div id="preloader" class="preloader">
+    <div class="preloader__counter" data-preloader-counter>0</div>
+    <div class="preloader__bar">
+      <div class="preloader__bar-fill" data-preloader-bar></div>
+    </div>
+
+    <!-- Bottom-left: Developer credit -->
+    <div class="preloader__credit preloader__credit--left">
+      <span class="preloader__credit-title">Developed By Abdullah</span>
+      <a href="tel:+923143491102" class="preloader__credit-sub">+923143491102</a>
+    </div>
+
+    <!-- Bottom-right: Official email -->
+    <div class="preloader__credit preloader__credit--right">
+      <span class="preloader__credit-title">Official Email</span>
+      <a href="mailto:chatlink.company@gmail.com" class="preloader__credit-sub">chatlink.company@gmail.com</a>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50">
+    <div class="glass border-b border-white/5">
+      <div class="max-w-7xl mx-auto px-5 md:px-8 h-16 flex items-center justify-between">
+        <a href="#" class="flex items-center gap-2.5">
+          <img src="https://res.cloudinary.com/dexgwwotq/image/upload/v1782839911/logo_wghmst.svg" alt="ChatLink"
+            class="w-9 h-9" />
+          <span class="font-display text-xl font-bold">ChatLink</span>
+        </a>
+        <button id="menuBtn" class="menu-btn group" aria-label="Open menu">
+          <span class="menu-btn__label">Menu</span>
+          <span class="menu-btn__icon">
+            <span class="menu-btn__line"></span>
+            <span class="menu-btn__line"></span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <!-- FULLSCREEN MENU OVERLAY -->
+    <div id="mobileMenu" class="fullscreen-menu">
+      <div class="fullscreen-menu__inner">
+        <!-- Top bar with CLOSE -->
+        <div class="fullscreen-menu__top">
+          <span></span>
+          <button id="menuClose" class="menu-close" aria-label="Close menu">
+            <span class="menu-close__label">Close</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round">
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Big nav links -->
+        <nav class="fullscreen-menu__nav">
+          <a href="#features" class="menu-link" style="--i:0">
+            <span class="menu-link__index">01</span>
+            <span class="menu-link__text">Features</span>
+          </a>
+          <a href="#how" class="menu-link" style="--i:1">
+            <span class="menu-link__index">02</span>
+            <span class="menu-link__text">How it works</span>
+          </a>
+          <a href="#screenshots" class="menu-link" style="--i:2">
+            <span class="menu-link__index">03</span>
+            <span class="menu-link__text">Screenshots</span>
+          </a>
+          <a href="#pricing" class="menu-link" style="--i:3">
+            <span class="menu-link__index">04</span>
+            <span class="menu-link__text">Pricing</span>
+          </a>
+          <a href="#faq" class="menu-link" style="--i:4">
+            <span class="menu-link__index">05</span>
+            <span class="menu-link__text">FAQ</span>
+          </a>
+          <a href="#download" class="menu-link menu-link--cta" style="--i:5">
+            <span class="menu-link__index">06</span>
+            <span class="menu-link__text">Download</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero-bg relative pt-28 md:pt-36 pb-20 overflow-hidden">
+    <div class="absolute inset-0 grid-bg pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-5 md:px-8 grid lg:grid-cols-2 gap-12 items-center">
+      <div class="reveal reveal-blur">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass text-xs text-white/80 mb-6">
+          <span class="w-2 h-2 rounded-full bg-brand-500 pulse-ring relative"></span>
+          <span>End-to-end encrypted · ZEGO Cloud powered</span>
+        </div>
+        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.05] mb-5">
+          Connect instantly with
+          <span class="gradient-text">secure chat,</span>
+          HD voice &amp; video calls.
+        </h1>
+        <p class="text-white/60 text-lg max-w-xl mb-8">
+          ChatLink is your secure cross-platform messaging and calling companion — real-time chats, crystal-clear calls,
+          and privacy-first design, all in one beautiful app.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-3 mb-8">
+          <a href="#"
+            class="btn-primary px-6 py-3.5 rounded-full font-semibold flex items-center justify-center gap-2.5 w-full sm:w-auto">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z" />
+            </svg>
+            App Store
+          </a>
+          <a href="#"
+            class="btn-ghost px-6 py-3.5 rounded-full font-semibold flex items-center justify-center gap-2.5 w-full sm:w-auto">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 01-.61-.92V2.734a1 1 0 01.609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 010 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.802 8.99l-2.302 2.302-8.636-8.634z" />
+            </svg>
+            Google Play
+          </a>
+        </div>
+        <div class="flex items-center gap-6 text-sm text-white/60">
+          <div class="flex items-center gap-2">
+            <div class="flex -space-x-2">
+              <img src="https://res.cloudinary.com/dexgwwotq/image/upload/v1774412069/samples/people/kitchen-bar.jpg"
+                class="w-8 h-8 rounded-full border-2 border-ink object-cover" />
+              <img
+                src="https://res.cloudinary.com/dexgwwotq/image/upload/v1774412084/samples/woman-on-a-football-field.jpg"
+                class="w-8 h-8 rounded-full border-2 border-ink object-cover" />
+              <img src="https://res.cloudinary.com/dexgwwotq/image/upload/v1774412088/main-sample.png"
+                class="w-8 h-8 rounded-full border-2 border-ink object-cover" />
+            </div>
+            <span>50k+ happy users</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-yellow-400">★★★★★</span>
+            <span>4.8 rating</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="relative reveal reveal-scale flex justify-center">
+        <div class="absolute -inset-10 bg-brand-500/20 blur-3xl rounded-full"></div>
+
+        <!-- ORBIT SYSTEM: curved paths + travelling glass icon nodes -->
+        <div class="orbit-tilt" data-orbit-tilt>
+          <div class="orbit-stage">
+            <svg class="orbit-stage__svg" viewBox="0 0 560 680" aria-hidden="true">
+              <defs>
+                <linearGradient id="orbitGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#b896ff" />
+                  <stop offset="50%" stop-color="#7C4DFF" />
+                  <stop offset="100%" stop-color="#3a1d86" />
+                </linearGradient>
+              </defs>
+              <path class="orbit-path orbit-path--outer"
+                d="M 512.9 398.1 A 240 320 14 1 1 47.1 281.9 A 240 320 14 1 1 512.9 398.1" />
+              <path class="orbit-path orbit-path--middle"
+                d="M 465.5 279.7 A 195 265 -18 1 1 94.5 400.3 A 195 265 -18 1 1 465.5 279.7" />
+              <path class="orbit-path orbit-path--inner"
+                d="M 427.7 366.0 A 150 210 10 1 1 132.3 314.0 A 150 210 10 1 1 427.7 366.0" />
+            </svg>
+
+            <!-- Outer orbit: Phone · Chat · Video -->
+            <div class="orbit-node orbit-node--outer" style="animation-delay:0s;">
+              <div class="orbit-node__btn">
+                <svg viewBox="0 0 24 24"><path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 11.19 18.85a19.5 19.5 0 0 1-6.04-6.04A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.6 12.6 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.1 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.6 12.6 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></svg>
+              </div>
+            </div>
+            <div class="orbit-node orbit-node--outer" style="animation-delay:-9.3s;">
+              <div class="orbit-node__btn">
+                <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>
+              </div>
+            </div>
+            <div class="orbit-node orbit-node--outer" style="animation-delay:-18.6s;">
+              <div class="orbit-node__btn">
+                <svg viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7" /><rect x="1" y="5" width="15" height="14"
+                    rx="2" ry="2" /></svg>
+              </div>
+            </div>
+
+            <!-- Middle orbit: Lock · Shield · Signal -->
+            <div class="orbit-node orbit-node--middle" style="animation-delay:0s;">
+              <div class="orbit-node__btn">
+                <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2" /><path
+                    d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
+              </div>
+            </div>
+            <div class="orbit-node orbit-node--middle" style="animation-delay:-7.3s;">
+              <div class="orbit-node__btn">
+                <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>
+              </div>
+            </div>
+            <div class="orbit-node orbit-node--middle" style="animation-delay:-14.6s;">
+              <div class="orbit-node__btn">
+                <svg viewBox="0 0 24 24"><path d="M2 22h3v-2H2zM7 22h3v-6H7zM12 22h3v-10h-3zM17 22h3V8h-3z" /></svg>
+              </div>
+            </div>
+
+            <!-- Inner orbit: Voice · Delivered -->
+            <div class="orbit-node orbit-node--inner" style="animation-delay:0s;">
+              <div class="orbit-node__btn">
+                <svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z" /><path
+                    d="M19 10v2a7 7 0 0 1-14 0v-2" /><line x1="12" y1="19" x2="12" y2="22" /></svg>
+              </div>
+            </div>
+            <div class="orbit-node orbit-node--inner" style="animation-delay:-8.5s;">
+              <div class="orbit-node__btn">
+                <svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5" /></svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="phone-frame w-[210px] sm:w-[300px] lg:w-[320px] float relative z-10">
+          <img
+            src="https://res.cloudinary.com/dexgwwotq/image/upload/v1782840061/Screenshot_2026-06-25_at_4.32.23_PM_nddbmt.png"
+            alt="ChatLink chat screen" />
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <div class="relative mt-20 overflow-hidden border-y border-white/5 py-6">
+      <div class="flex gap-16 marquee whitespace-nowrap text-white/40 text-sm">
+        <span> End-to-End Encrypted</span><span> Real-time Messaging</span><span> HD Voice &amp; Video</span>
+        <span> Dark &amp; Light Themes</span><span> Cross-Platform</span><span> PIN + OTP Auth</span>
+        <span> Media Sharing</span><span> Typing Indicators</span><span> Secure by Design</span>
+        <span> End-to-End Encrypted</span><span> Real-time Messaging</span><span> HD Voice &amp; Video</span>
+        <span> Dark &amp; Light Themes</span><span> Cross-Platform</span><span> PIN + OTP Auth</span>
+        <span> Media Sharing</span><span> Typing Indicators</span><span> Secure by Design</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" class="py-24 relative">
+    <div class="max-w-7xl mx-auto px-5 md:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+        <div class="inline-block px-3 py-1 rounded-full glass text-xs text-brand-300 mb-4">FEATURES</div>
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">Everything you need, <span
+            class="gradient-text">nothing you don't</span></h2>
+        <p class="text-white/60">A thoughtfully crafted messaging experience — fast, secure, and beautifully simple.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="feature-card glass rounded-2xl p-6 reveal">
+          <div class="w-12 h-12 rounded-xl bg-brand-500/15 flex items-center justify-center mb-4">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7C4DFF" stroke-width="2">
+              <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" />
+            </svg>
+          </div>
+          <h3 class="font-display text-lg font-semibold mb-2">Real-time Chat</h3>
+          <p class="text-white/60 text-sm">Instant messaging with photos, videos, and media sharing. See typing
+            indicators and message seen ticks in real time.</p>
+        </div>
+
+        <div class="feature-card glass rounded-2xl p-6 reveal">
+          <div class="w-12 h-12 rounded-xl bg-brand-500/15 flex items-center justify-center mb-4">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7C4DFF" stroke-width="2">
+              <path d="M23 7l-7 5 7 5V7z" />
+              <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
+            </svg>
+          </div>
+          <h3 class="font-display text-lg font-semibold mb-2">HD Voice &amp; Video</h3>
+          <p class="text-white/60 text-sm">Crystal-clear calls powered by ZEGO Cloud. Low latency, high quality, and
+            reliable on any network.</p>
+        </div>
+
+        <div class="feature-card glass rounded-2xl p-6 reveal">
+          <div class="w-12 h-12 rounded-xl bg-brand-500/15 flex items-center justify-center mb-4">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7C4DFF" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2" />
+              <path d="M7 11V7a5 5 0 0110 0v4" />
+            </svg>
+          </div>
+          <h3 class="font-display text-lg font-semibold mb-2">PIN + OTP Security</h3>
+          <p class="text-white/60 text-sm">End-to-end secure authentication with PIN lock and OTP verification — your
+            account, your rules.</p>
+        </div>
+
+        <div class="feature-card glass rounded-2xl p-6 reveal">
+          <div class="w-12 h-12 rounded-xl bg-brand-500/15 flex items-center justify-center mb-4">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7C4DFF" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7" />
+              <rect x="14" y="3" width="7" height="7" />
+              <rect x="3" y="14" width="7" height="7" />
+              <path d="M14 14h3v3h-3zM20 14h1v1h-1zM14 20h3v1h-3zM20 20h1v1h-1z" />
+            </svg>
+          </div>
+          <h3 class="font-display text-lg font-semibold mb-2">QR &amp; Manual Contacts</h3>
+          <p class="text-white/60 text-sm">Add friends instantly by scanning a QR code or manually entering their
+            details. Fast and frictionless.</p>
+        </div>
+
+        <div class="feature-card glass rounded-2xl p-6 reveal">
+          <div class="w-12 h-12 rounded-xl bg-brand-500/15 flex items-center justify-center mb-4">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7C4DFF" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 6v6l4 2" />
+            </svg>
+          </div>
+          <h3 class="font-display text-lg font-semibold mb-2">Online Status &amp; Typing</h3>
+          <p class="text-white/60 text-sm">Know when friends are online, see live typing indicators, and get seen
+            receipts — stay in sync.</p>
+        </div>
+
+        <div class="feature-card glass rounded-2xl p-6 reveal">
+          <div class="w-12 h-12 rounded-xl bg-brand-500/15 flex items-center justify-center mb-4">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7C4DFF" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+            </svg>
+          </div>
+          <h3 class="font-display text-lg font-semibold mb-2">Dark &amp; Light Themes</h3>
+          <p class="text-white/60 text-sm">Switch between elegant dark and light themes. Easy on the eyes, day or night.
+          </p>
+        </div>
+
+        <div class="feature-card glass rounded-2xl p-6 reveal">
+          <div class="w-12 h-12 rounded-xl bg-brand-500/15 flex items-center justify-center mb-4">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7C4DFF" stroke-width="2">
+              <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
+              <polyline points="17 8 12 3 7 8" />
+              <line x1="12" y1="3" x2="12" y2="15" />
+            </svg>
+          </div>
+          <h3 class="font-display text-lg font-semibold mb-2">Chat Backup</h3>
+          <p class="text-white/60 text-sm">Never lose a conversation. Backup and restore your chats seamlessly across
+            devices.</p>
+        </div>
+
+        <div class="feature-card glass rounded-2xl p-6 reveal">
+          <div class="w-12 h-12 rounded-xl bg-brand-500/15 flex items-center justify-center mb-4">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7C4DFF" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="4.93" y1="4.93" x2="19.07" y2="19.07" />
+            </svg>
+          </div>
+          <h3 class="font-display text-lg font-semibold mb-2">Block &amp; Report</h3>
+          <p class="text-white/60 text-sm">Stay in control. Block unwanted users and report issues directly to our
+            support team.</p>
+        </div>
+
+        <div class="feature-card glass rounded-2xl p-6 reveal">
+          <div class="w-12 h-12 rounded-xl bg-brand-500/15 flex items-center justify-center mb-4">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7C4DFF" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3" />
+              <line x1="12" y1="17" x2="12.01" y2="17" />
+            </svg>
+          </div>
+          <h3 class="font-display text-lg font-semibold mb-2">Help &amp; Support</h3>
+          <p class="text-white/60 text-sm">Built-in FAQ center and one-tap issue reporting. We're here whenever you need
+            us.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how" class="py-24 relative">
+    <div class="absolute inset-0 grid-bg pointer-events-none opacity-50"></div>
+    <div class="relative max-w-7xl mx-auto px-5 md:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+        <div class="inline-block px-3 py-1 rounded-full glass text-xs text-brand-300 mb-4">HOW IT WORKS</div>
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">Start chatting in <span
+            class="gradient-text">3 simple steps</span></h2>
+        <p class="text-white/60">From download to your first call in under a minute.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="glass rounded-3xl p-8 reveal relative">
+          <div class="text-brand-500 font-display text-6xl font-bold opacity-30 absolute top-4 right-6">01</div>
+          <div class="w-14 h-14 rounded-2xl bg-brand-500/20 flex items-center justify-center mb-5">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7C4DFF" stroke-width="2">
+              <path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+              <circle cx="8.5" cy="7" r="4" />
+              <line x1="20" y1="8" x2="20" y2="14" />
+              <line x1="23" y1="11" x2="17" y2="11" />
+            </svg>
+          </div>
+          <h3 class="font-display text-xl font-semibold mb-2">Sign Up Securely</h3>
+          <p class="text-white/60 text-sm">Register with OTP verification and set your PIN. Your account is locked down
+            from the start.</p>
+        </div>
+        <div class="glass rounded-3xl p-8 reveal relative">
+          <div class="text-brand-500 font-display text-6xl font-bold opacity-30 absolute top-4 right-6">02</div>
+          <div class="w-14 h-14 rounded-2xl bg-brand-500/20 flex items-center justify-center mb-5">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7C4DFF" stroke-width="2">
+              <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 00-3-3.87" />
+              <path d="M16 3.13a4 4 0 010 7.75" />
+            </svg>
+          </div>
+          <h3 class="font-display text-xl font-semibold mb-2">Add Contacts</h3>
+          <p class="text-white/60 text-sm">Scan a QR code or add manually. Find friends instantly and start connecting.
+          </p>
+        </div>
+        <div class="glass rounded-3xl p-8 reveal relative">
+          <div class="text-brand-500 font-display text-6xl font-bold opacity-30 absolute top-4 right-6">03</div>
+          <div class="w-14 h-14 rounded-2xl bg-brand-500/20 flex items-center justify-center mb-5">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7C4DFF" stroke-width="2">
+              <path
+                d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z" />
+            </svg>
+          </div>
+          <h3 class="font-display text-xl font-semibold mb-2">Chat &amp; Call</h3>
+          <p class="text-white/60 text-sm">Send messages, share media, or jump into HD voice and video calls — all in
+            one place.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREENSHOTS GALLERY -->
+  <section id="screenshots" class="py-24 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-5 md:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <div class="inline-block px-3 py-1 rounded-full glass text-xs text-brand-300 mb-4">SCREENSHOTS</div>
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">See ChatLink <span
+            class="gradient-text">in action</span></h2>
+        <p class="text-white/60">A peek inside the app — beautifully designed for every moment.</p>
+      </div>
+
+      <div class="grid lg:grid-cols-5 gap-6 items-center mb-20">
+        <div class="lg:col-span-2 reveal reveal-left">
+          <div class="phone-frame mx-auto max-w-[260px]">
+            <img
+              src="https://res.cloudinary.com/dexgwwotq/image/upload/v1782840067/Screenshot_2026-06-30_at_9.07.08_PM_qkxmcf.png"
+              alt="Video call" />
+          </div>
+          <div class="text-center mt-5">
+            <div class="text-xs text-brand-300 font-semibold tracking-wider">HD VIDEO CALLS</div>
+            <p class="text-white/60 text-sm mt-1">Face-to-face, anywhere in the world.</p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-3 grid grid-cols-2 sm:grid-cols-3 gap-4">
+          <div class="phone-frame reveal reveal-scale"><img
+              src="https://res.cloudinary.com/dexgwwotq/image/upload/v1782840061/Screenshot_2026-06-25_at_4.31.46_PM_w0xcee.png"
+              alt="Home" /></div>
+          <div class="phone-frame reveal reveal-scale"><img
+              src="https://res.cloudinary.com/dexgwwotq/image/upload/v1782840061/Screenshot_2026-06-25_at_4.32.23_PM_nddbmt.png"
+              alt="Chat" /></div>
+          <div class="phone-frame reveal reveal-scale"><img
+              src="https://res.cloudinary.com/dexgwwotq/image/upload/v1782840061/Screenshot_2026-06-25_at_4.33.25_PM_t3bwwx.png"
+              alt="Voice call" /></div>
+          <div class="phone-frame reveal reveal-scale"><img
+              src="https://res.cloudinary.com/dexgwwotq/image/upload/v1782840062/Screenshot_2026-06-25_at_4.35.58_PM_njb6m5.png"
+              alt="Scan QR" /></div>
+          <div class="phone-frame reveal reveal-scale"><img
+              src="https://res.cloudinary.com/dexgwwotq/image/upload/v1782840063/Screenshot_2026-06-25_at_5.26.10_PM_swr4va.png"
+              alt="Profile" /></div>
+          <div class="phone-frame reveal reveal-scale"><img
+              src="https://res.cloudinary.com/dexgwwotq/image/upload/v1782840062/Screenshot_2026-06-25_at_4.36.39_PM_fruetr.png"
+              alt="Security" /></div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <h3 class="font-display text-2xl font-bold text-center mb-8">Onboarding experience</h3>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+          <div class="phone-frame"><img
+              src="https://res.cloudinary.com/dexgwwotq/image/upload/v1782840060/Screenshot_2026-06-25_at_4.30.01_PM_eqaf9u.png"
+              alt="Splash" /></div>
+          <div class="phone-frame"><img
+              src="https://res.cloudinary.com/dexgwwotq/image/upload/v1782840061/Screenshot_2026-06-25_at_4.30.53_PM_xnnorj.png"
+              alt="Login" /></div>
+          <div class="phone-frame"><img
+              src="https://res.cloudinary.com/dexgwwotq/image/upload/v1782840061/Screenshot_2026-06-25_at_4.31.14_PM_wi3bkm.png"
+              alt="Register" /></div>
+          <div class="phone-frame"><img
+              src="https://res.cloudinary.com/dexgwwotq/image/upload/v1782840063/Screenshot_2026-06-25_at_4.37.09_PM_fm4one.png"
+              alt="Onboard 1" /></div>
+          <div class="phone-frame"><img
+              src="https://res.cloudinary.com/dexgwwotq/image/upload/v1782840063/Screenshot_2026-06-25_at_4.37.28_PM_q04n8k.png"
+              alt="Onboard 2" /></div>
+          <div class="phone-frame"><img
+              src="https://res.cloudinary.com/dexgwwotq/image/upload/v1782840063/Screenshot_2026-06-25_at_4.37.34_PM_wj7vmd.png"
+              alt="Onboard 3" /></div>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6 mt-16 items-center">
+        <div class="reveal reveal-left">
+          <div class="inline-block px-3 py-1 rounded-full glass text-xs text-brand-300 mb-4">SECURITY</div>
+          <h3 class="font-display text-3xl font-bold mb-4">Your privacy, <span
+              class="gradient-text">non-negotiable</span></h3>
+          <p class="text-white/60 mb-5">From PIN lock to OTP verification, every layer of ChatLink is built around your
+            security. We don't read your messages. We don't sell your data. Period.</p>
+          <ul class="space-y-3 text-sm text-white/70">
+            <li class="flex items-center gap-3"><span
+                class="w-6 h-6 rounded-full bg-brand-500/20 flex items-center justify-center"><svg width="14"
+                  height="14" viewBox="0 0 24 24" fill="none" stroke="#7C4DFF" stroke-width="3">
+                  <path d="M20 6L9 17l-5-5" />
+                </svg></span> PIN + OTP authentication</li>
+            <li class="flex items-center gap-3"><span
+                class="w-6 h-6 rounded-full bg-brand-500/20 flex items-center justify-center"><svg width="14"
+                  height="14" viewBox="0 0 24 24" fill="none" stroke="#7C4DFF" stroke-width="3">
+                  <path d="M20 6L9 17l-5-5" />
+                </svg></span> End-to-end encrypted chats</li>
+            <li class="flex items-center gap-3"><span
+                class="w-6 h-6 rounded-full bg-brand-500/20 flex items-center justify-center"><svg width="14"
+                  height="14" viewBox="0 0 24 24" fill="none" stroke="#7C4DFF" stroke-width="3">
+                  <path d="M20 6L9 17l-5-5" />
+                </svg></span> Block, report &amp; stay safe</li>
+          </ul>
+        </div>
+        <div class="grid grid-cols-2 gap-4 reveal reveal-right">
+          <div class="phone-frame"><img
+              src="https://res.cloudinary.com/dexgwwotq/image/upload/v1782840066/Screenshot_2026-06-30_at_9.08.45_PM_mg6q0q.png"
+              alt="PIN verify" /></div>
+          <div class="phone-frame"><img
+              src="https://res.cloudinary.com/dexgwwotq/image/upload/v1782840062/Screenshot_2026-06-25_at_4.36.39_PM_fruetr.png"
+              alt="Security settings" /></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials" class="py-24 relative">
+    <div class="max-w-7xl mx-auto px-5 md:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <div class="inline-block px-3 py-1 rounded-full glass text-xs text-brand-300 mb-4">TESTIMONIALS</div>
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">Loved by <span
+            class="gradient-text">thousands</span></h2>
+        <p class="text-white/60">Real stories from people who switched to ChatLink.</p>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-14 reveal">
+        <div class="glass rounded-2xl p-6 text-center">
+          <div class="font-display text-3xl font-bold gradient-text" data-count="50" data-suffix="K+">50K+</div>
+          <div class="text-white/50 text-sm mt-1">Happy Users</div>
+        </div>
+        <div class="glass rounded-2xl p-6 text-center">
+          <div class="font-display text-3xl font-bold gradient-text" data-count="4.8" data-suffix="★">4.8★</div>
+          <div class="text-white/50 text-sm mt-1">App Rating</div>
+        </div>
+        <div class="glass rounded-2xl p-6 text-center">
+          <div class="font-display text-3xl font-bold gradient-text" data-count="10" data-suffix="M+">10M+</div>
+          <div class="text-white/50 text-sm mt-1">Messages Sent</div>
+        </div>
+        <div class="glass rounded-2xl p-6 text-center">
+          <div class="font-display text-3xl font-bold gradient-text" data-count="99.9" data-suffix="%">99.9%</div>
+          <div class="text-white/50 text-sm mt-1">Uptime</div>
+        </div>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="glass rounded-2xl p-7 reveal pricing-card">
+          <div class="text-yellow-400 mb-3">★★★★★</div>
+          <p class="text-white/80 mb-5">"The video call quality is insane. I use ChatLink to call family abroad and it
+            feels like they're in the same room."</p>
+          <div class="flex items-center gap-3">
+            <img src="https://res.cloudinary.com/dexgwwotq/image/upload/v1774412069/samples/people/kitchen-bar.jpg"
+              alt="Ayesha K." class="avatar-img" />
+            <div>
+              <div class="font-semibold text-sm">Ayesha K.</div>
+              <div class="text-xs text-white/50">Designer, London</div>
+            </div>
+          </div>
+        </div>
+        <div class="glass rounded-2xl p-7 reveal pricing-card">
+          <div class="text-yellow-400 mb-3">★★★★★</div>
+          <p class="text-white/80 mb-5">"PIN lock + OTP means I actually trust this app with my conversations. The UI is
+            gorgeous too — dark mode is chef's kiss."</p>
+          <div class="flex items-center gap-3">
+            <img
+              src="https://res.cloudinary.com/dexgwwotq/image/upload/v1774412084/samples/woman-on-a-football-field.jpg"
+              alt="Sara M." class="avatar-img" />
+            <div>
+              <div class="font-semibold text-sm">Sara M.</div>
+              <div class="text-xs text-white/50">Engineer, Mumbai</div>
+            </div>
+          </div>
+        </div>
+        <div class="glass rounded-2xl p-7 reveal pricing-card">
+          <div class="text-yellow-400 mb-3">★★★★★</div>
+          <p class="text-white/80 mb-5">"Adding contacts via QR is so smooth. Switched my whole friend group over in a
+            weekend. Highly recommend!"</p>
+          <div class="flex items-center gap-3">
+            <img src="https://res.cloudinary.com/dexgwwotq/image/upload/v1774412088/main-sample.png" alt="Sofia L."
+              class="avatar-img" />
+            <div>
+              <div class="font-semibold text-sm">Sofia L.</div>
+              <div class="text-xs text-white/50">Student, Berlin</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing" class="py-24 relative scroll-mt-20">
+    <div class="absolute inset-0 grid-bg pointer-events-none opacity-40"></div>
+    <div class="relative max-w-3xl mx-auto px-5 md:px-8">
+      <div class="text-center mb-14 reveal">
+        <div class="inline-block px-3 py-1 rounded-full glass text-xs text-brand-300 mb-4">PRICING</div>
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">Free to use. <span
+            class="gradient-text">Forever.</span></h2>
+        <p class="text-white/60">No subscriptions. No hidden fees. Just a great app.</p>
+      </div>
+
+      <!-- Single Free Card - Dark BG -->
+      <div class="free-card rounded-3xl p-8 md:p-12 reveal relative">
+        <div class="relative">
+          <div class="flex items-center justify-between mb-6 flex-wrap gap-3">
+            <div>
+              <div class="font-display text-2xl font-bold">Basic</div>
+            </div>
+            <div class="text-right">
+              <div class="font-display text-6xl font-bold gradient-text">$0</div>
+              <div class="text-white/40 text-sm">forever free</div>
+            </div>
+          </div>
+
+          <div class="h-px bg-white/10 my-6"></div>
+
+          <ul class="space-y-4 text-sm mb-8">
+            <li class="flex items-center gap-3">
+              <span class="w-7 h-7 rounded-full bg-brand-500/20 flex items-center justify-center flex-shrink-0">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7C4DFF" stroke-width="3">
+                  <path d="M20 6L9 17l-5-5" />
+                </svg>
+              </span>
+              <span class="text-white/80">Unlimited messaging</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-7 h-7 rounded-full bg-brand-500/20 flex items-center justify-center flex-shrink-0">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7C4DFF" stroke-width="3">
+                  <path d="M20 6L9 17l-5-5" />
+                </svg>
+              </span>
+              <span class="text-white/80">HD voice calls</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-7 h-7 rounded-full bg-brand-500/20 flex items-center justify-center flex-shrink-0">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7C4DFF" stroke-width="3">
+                  <path d="M20 6L9 17l-5-5" />
+                </svg>
+              </span>
+              <span class="text-white/80">Media sharing</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-7 h-7 rounded-full bg-brand-500/20 flex items-center justify-center flex-shrink-0">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7C4DFF" stroke-width="3">
+                  <path d="M20 6L9 17l-5-5" />
+                </svg>
+              </span>
+              <span class="text-white/80">PIN + OTP security</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-7 h-7 rounded-full bg-brand-500/20 flex items-center justify-center flex-shrink-0">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7C4DFF" stroke-width="3">
+                  <path d="M20 6L9 17l-5-5" />
+                </svg>
+              </span>
+              <span class="text-white/80">Video calls</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="w-7 h-7 rounded-full bg-brand-500/20 flex items-center justify-center flex-shrink-0">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7C4DFF" stroke-width="3">
+                  <path d="M20 6L9 17l-5-5" />
+                </svg>
+              </span>
+              <span class="text-white/80">Priority support</span>
+            </li>
+          </ul>
+
+          <a href="#download" class="btn-primary block text-center px-8 py-4 rounded-full font-semibold">
+            Get ChatLink Free
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="py-24 relative scroll-mt-20">
+    <div class="max-w-3xl mx-auto px-5 md:px-8">
+      <div class="text-center mb-14 reveal">
+        <div class="inline-block px-3 py-1 rounded-full glass text-xs text-brand-300 mb-4">FAQ</div>
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">Frequently asked <span
+            class="gradient-text">questions</span></h2>
+      </div>
+
+      <div class="space-y-3">
+        <details class="glass rounded-2xl p-5 reveal group">
+          <summary class="flex items-center justify-between cursor-pointer font-semibold">
+            <span>Is ChatLink really free?</span>
+            <span class="faq-icon text-brand-400 text-2xl leading-none">+</span>
+          </summary>
+          <p class="text-white/60 mt-3 text-sm">Yes — ChatLink is 100% free to download and use. All core features
+            including messaging, voice, and video calls are included at no cost.</p>
+        </details>
+        <details class="glass rounded-2xl p-5 reveal group">
+          <summary class="flex items-center justify-between cursor-pointer font-semibold">
+            <span>How secure is my data?</span>
+            <span class="faq-icon text-brand-400 text-2xl leading-none">+</span>
+          </summary>
+          <p class="text-white/60 mt-3 text-sm">ChatLink uses PIN + OTP authentication and end-to-end encryption. We
+            don't read your messages or sell your data.</p>
+        </details>
+        <details class="glass rounded-2xl p-5 reveal group">
+          <summary class="flex items-center justify-between cursor-pointer font-semibold">
+            <span>Which platforms are supported?</span>
+            <span class="faq-icon text-brand-400 text-2xl leading-none">+</span>
+          </summary>
+          <p class="text-white/60 mt-3 text-sm">ChatLink is available on both Android and iOS. Cross-platform messaging
+            works seamlessly between devices.</p>
+        </details>
+        <details class="glass rounded-2xl p-5 reveal group">
+          <summary class="flex items-center justify-between cursor-pointer font-semibold">
+            <span>How do I add contacts?</span>
+            <span class="faq-icon text-brand-400 text-2xl leading-none">+</span>
+          </summary>
+          <p class="text-white/60 mt-3 text-sm">You can add contacts by scanning their QR code or manually entering
+            their details — both options are quick and easy.</p>
+        </details>
+        <details class="glass rounded-2xl p-5 reveal group">
+          <summary class="flex items-center justify-between cursor-pointer font-semibold">
+            <span>Can I backup my chats?</span>
+            <span class="faq-icon text-brand-400 text-2xl leading-none">+</span>
+          </summary>
+          <p class="text-white/60 mt-3 text-sm">Absolutely. ChatLink includes built-in chat backup so you can restore
+            your conversations on any device.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="download" class="py-24 relative">
+    <div class="max-w-5xl mx-auto px-5 md:px-8">
+      <div class="relative rounded-[32px] overflow-hidden p-10 md:p-16 text-center reveal">
+        <div class="absolute inset-0 bg-gradient-to-br from-brand-600 via-brand-500 to-brand-800"></div>
+        <div class="absolute inset-0 opacity-30"
+          style="background-image:radial-gradient(circle at 20% 20%, white 1px, transparent 1px),radial-gradient(circle at 80% 60%, white 1px, transparent 1px); background-size:60px 60px">
+        </div>
+        <div class="relative">
+          <h2 class="font-display text-3xl sm:text-5xl font-bold mb-4">Ready to connect?</h2>
+          <p class="text-white/80 max-w-xl mx-auto mb-8">Join thousands of users who've made ChatLink their daily
+            messaging and calling companion.</p>
+          <div class="flex flex-col sm:flex-row gap-3 justify-center items-stretch sm:items-center">
+            <a href="#"
+              class="bg-white text-ink px-6 py-3.5 rounded-full font-semibold flex items-center justify-center gap-2.5 hover:scale-105 transition w-full sm:w-auto">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z" />
+              </svg>
+              App Store
+            </a>
+            <a href="#"
+              class="bg-ink/40 border border-white/30 text-white px-6 py-3.5 rounded-full font-semibold flex items-center justify-center gap-2.5 hover:bg-ink/60 transition w-full sm:w-auto">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 01-.61-.92V2.734a1 1 0 01.609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 010 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.802 8.99l-2.302 2.302-8.636-8.634z" />
+              </svg>
+              Google Play
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/5 pt-16 pb-8">
+    <div class="max-w-7xl mx-auto px-5 md:px-8">
+      <div class="grid md:grid-cols-4 gap-10 mb-12">
+        <div class="md:col-span-2">
+          <a href="#" class="flex items-center gap-2.5 mb-4">
+            <img src="https://res.cloudinary.com/dexgwwotq/image/upload/v1782839911/logo_wghmst.svg" alt="ChatLink"
+              class="w-10 h-10" />
+            <span class="font-display text-2xl font-bold">ChatLink</span>
+          </a>
+          <p class="text-white/60 text-sm max-w-sm mb-5">Secure cross-platform messaging and calling. Connect instantly
+            with friends and family, anywhere in the world.</p>
+          <div class="flex gap-3">
+            <a href="#"
+              class="w-10 h-10 rounded-full glass flex items-center justify-center hover:bg-brand-500/20 transition">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 01-1.93.07 4.28 4.28 0 004 2.98 8.521 8.521 0 01-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z" />
+              </svg>
+            </a>
+            <a href="#"
+              class="w-10 h-10 rounded-full glass flex items-center justify-center hover:bg-brand-500/20 transition">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
+              </svg>
+            </a>
+            <a href="#"
+              class="w-10 h-10 rounded-full glass flex items-center justify-center hover:bg-brand-500/20 transition">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.063 2.063 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+              </svg>
+            </a>
+            <a href="#"
+              class="w-10 h-10 rounded-full glass flex items-center justify-center hover:bg-brand-500/20 transition">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.6.11.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-semibold mb-4 text-sm">Product</h4>
+          <ul class="space-y-2.5 text-sm text-white/60">
+            <li><a href="#features" class="hover:text-white transition">Features</a></li>
+            <li><a href="#screenshots" class="hover:text-white transition">Screenshots</a></li>
+            <li><a href="#pricing" class="hover:text-white transition">Pricing</a></li>
+            <li><a href="#download" class="hover:text-white transition">Download</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-semibold mb-4 text-sm">Company</h4>
+          <ul class="space-y-2.5 text-sm text-white/60">
+            <li><a href="#" class="hover:text-white transition">Privacy Policy</a></li>
+            <li><a href="#" class="hover:text-white transition">Terms of Service</a></li>
+            <li><a href="mailto:chatlink.company@gmail.com" class="hover:text-white transition">Contact</a></li>
+            <li><a href="#faq" class="hover:text-white transition">Help &amp; Support</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div
+        class="pt-6 border-t border-white/5 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-white/40">
+        <div>© 2026 ChatLink. All rights reserved.</div>
+        <div>Made with ♥ for secure conversations.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="assets/js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,19 @@
+/* ============================================================
+   ChatLink — Phone Frame Component
+   Device mockup styling for screenshot displays.
+   ============================================================ */
+
+.phone-frame {
+  position: relative;
+  border-radius: 44px;
+  padding: 10px;
+  background: var(--gradient-phone);
+  box-shadow: var(--shadow-phone);
+}
+
+.phone-frame img {
+  border-radius: 34px;
+  display: block;
+  width: 100%;
+  height: auto;
+}

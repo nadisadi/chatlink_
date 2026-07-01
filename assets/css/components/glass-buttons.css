@@ -1,0 +1,68 @@
+/* ============================================================
+   ChatLink — Glass & Button Components
+   Glassmorphism surface + primary/ghost button styles.
+   ============================================================ */
+
+/* ---------- Glass Surface ---------- */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-border);
+}
+
+/* ---------- Navbar Scroll State ----------
+   Transparent at the top of the page; glass surface + blur
+   + subtle shadow appear once the user scrolls down. */
+#navbar > .glass {
+  background: transparent;
+  backdrop-filter: blur(0);
+  -webkit-backdrop-filter: blur(0);
+  border-bottom-color: transparent;
+  transition: background .4s ease, backdrop-filter .4s ease,
+              -webkit-backdrop-filter .4s ease, border-color .4s ease,
+              box-shadow .4s ease;
+}
+
+#navbar.scrolled > .glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom-color: var(--glass-border);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- Glow ---------- */
+.glow {
+  box-shadow: var(--shadow-glow);
+}
+
+/* ---------- Gradient Text ---------- */
+.gradient-text {
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Primary Button ---------- */
+.btn-primary {
+  background: var(--gradient-btn);
+  transition: var(--transition-fast);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-btn-hover);
+}
+
+/* ---------- Ghost Button ---------- */
+.btn-ghost {
+  border: 1px solid var(--glass-border-strong);
+  transition: var(--transition-fast);
+}
+
+.btn-ghost:hover {
+  border-color: var(--brand-500);
+  background: rgba(124, 77, 255, 0.1);
+}

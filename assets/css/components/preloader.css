@@ -1,0 +1,134 @@
+/* ============================================================
+   ChatLink — Preloader / Loading Screen
+   Simple full-screen overlay with a percentage counter and a
+   loading bar. Fades out to reveal the website.
+   ============================================================ */
+
+/* ---------- Overlay ---------- */
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  background: var(--ink);
+  transition: opacity .6s ease, visibility .6s ease;
+}
+
+/* Hidden state — applied once loading completes */
+.preloader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* ---------- Counter ---------- */
+.preloader__counter {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1;
+  min-width: 4ch;
+  text-align: center;
+}
+
+.preloader__counter::after {
+  content: '%';
+  font-size: 1.25rem;
+  color: var(--brand-300);
+  margin-left: 2px;
+}
+
+/* ---------- Loading Bar ---------- */
+.preloader__bar {
+  width: 220px;
+  max-width: 60vw;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.preloader__bar-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: var(--gradient-btn);
+  box-shadow: 0 0 12px rgba(124, 77, 255, 0.6);
+  transition: width .2s ease;
+}
+
+/* ---------- Corner Credits ---------- */
+.preloader__credit {
+  position: absolute;
+  bottom: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  z-index: 1;
+}
+
+.preloader__credit--left {
+  left: 1.75rem;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.preloader__credit--right {
+  right: 1.75rem;
+  align-items: flex-end;
+  text-align: right;
+}
+
+.preloader__credit-title {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 0.01em;
+}
+
+.preloader__credit-sub {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color .3s ease;
+}
+
+.preloader__credit-sub:hover {
+  color: var(--brand-300);
+}
+
+/* Hide credits on very small screens to avoid crowding */
+@media (max-width: 380px) {
+  .preloader__credit {
+    bottom: 1.25rem;
+  }
+
+  .preloader__credit--left {
+    left: 1.25rem;
+  }
+
+  .preloader__credit--right {
+    right: 1.25rem;
+  }
+
+  .preloader__credit-title {
+    font-size: 0.7rem;
+  }
+
+  .preloader__credit-sub {
+    font-size: 0.62rem;
+  }
+}
+
+/* ---------- Body lock while loading ---------- */
+body.is-loading {
+  overflow: hidden;
+}

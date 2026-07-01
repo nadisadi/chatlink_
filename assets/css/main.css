@@ -1,0 +1,31 @@
+/* ============================================================
+   ChatLink — Main Stylesheet (Entry Point)
+   ------------------------------------------------------------
+   Imports all modular stylesheets in cascade order:
+   1. Variables  → design tokens
+   2. Base        → document resets
+   3. Components  → reusable UI pieces
+   4. Sections    → page-section styling
+   5. Utilities   → animations, reveal, scrollbar
+   ============================================================ */
+
+/* 1. Design Tokens */
+@import url('variables/variables.css');
+
+/* 2. Base */
+@import url('base/base.css');
+
+/* 3. Components */
+@import url('components/glass-buttons.css');
+@import url('components/phone-frame.css');
+@import url('components/cards.css');
+@import url('components/faq-avatar.css');
+@import url('components/preloader.css');
+@import url('components/fullscreen-menu.css');
+@import url('components/orbit.css');
+
+/* 4. Sections */
+@import url('sections/sections.css');
+
+/* 5. Utilities */
+@import url('utilities/utilities.css');

@@ -1,0 +1,56 @@
+/* ============================================================
+   ChatLink — Design Tokens
+   Centralized design variables: colors, typography, spacing.
+   Extracted from the original Tailwind config + inline styles.
+   ============================================================ */
+
+:root {
+  /* ---------- Brand Colors ---------- */
+  --brand-50: #f3eeff;
+  --brand-100: #e8dcff;
+  --brand-200: #d1b9ff;
+  --brand-300: #b896ff;
+  --brand-400: #9e73ff;
+  --brand-500: #7C4DFF;
+  --brand-600: #6a3df0;
+  --brand-700: #5a2fd1;
+  --brand-800: #4a26ab;
+  --brand-900: #3a1d86;
+
+  /* ---------- Ink (Surface) Colors ---------- */
+  --ink: #0A0A12;
+  --ink2: #11111D;
+  --ink3: #1A1A2A;
+
+  /* ---------- Text Colors ---------- */
+  --text-primary: #E7E7F0;
+  --text-muted: rgba(231, 231, 240, 0.6);
+  --text-faint: rgba(231, 231, 240, 0.4);
+
+  /* ---------- Glass / Borders ---------- */
+  --glass-bg: rgba(26, 26, 42, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-border-strong: rgba(255, 255, 255, 0.15);
+
+  /* ---------- Typography ---------- */
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Space Grotesk', 'Inter', sans-serif;
+
+  /* ---------- Shadows ---------- */
+  --shadow-glow: 0 0 60px rgba(124, 77, 255, 0.45), 0 0 120px rgba(124, 77, 255, 0.25);
+  --shadow-btn-hover: 0 10px 30px rgba(124, 77, 255, 0.5);
+  --shadow-phone: 0 40px 80px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.05), inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+  --shadow-pricing-hover: 0 20px 60px rgba(124, 77, 255, 0.2);
+  --shadow-free-hover: 0 25px 70px rgba(124, 77, 255, 0.3);
+
+  /* ---------- Gradients ---------- */
+  --gradient-text: linear-gradient(90deg, #ffffff 0%, #b896ff 50%, #7C4DFF 100%);
+  --gradient-btn: linear-gradient(135deg, #7C4DFF 0%, #5a2fd1 100%);
+  --gradient-phone: linear-gradient(145deg, #1f1f33, #0f0f1a);
+  --gradient-free-card: linear-gradient(145deg, rgba(26, 26, 42, 0.85), rgba(15, 15, 26, 0.95));
+
+  /* ---------- Transitions ---------- */
+  --transition-fast: all .3s ease;
+  --transition-medium: all .4s ease;
+  --transition-reveal: opacity .8s ease, transform .8s ease;
+}

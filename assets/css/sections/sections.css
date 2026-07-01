@@ -1,0 +1,27 @@
+/* ============================================================
+   ChatLink — Section Styles
+   Hero background, grid background, and navbar active state.
+   ============================================================ */
+
+/* ---------- Hero Background ---------- */
+.hero-bg {
+  background:
+    radial-gradient(1000px 600px at 80% -10%, rgba(124, 77, 255, 0.35), transparent 60%),
+    radial-gradient(800px 500px at -10% 20%, rgba(124, 77, 255, 0.25), transparent 60%),
+    radial-gradient(600px 400px at 50% 100%, rgba(124, 77, 255, 0.18), transparent 60%),
+    var(--ink);
+}
+
+/* ---------- Grid Background ---------- */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(124, 77, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124, 77, 255, 0.08) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at center, black 40%, transparent 75%);
+}
+
+/* ---------- Navigation ---------- */
+.nav-link.active {
+  color: var(--brand-500) !important;
+}

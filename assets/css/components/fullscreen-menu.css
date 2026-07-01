@@ -1,0 +1,334 @@
+/* ============================================================
+   ChatLink — Fullscreen Menu Component
+   A full-screen overlay menu that slides down from the top with
+   staggered link animations. No internal scroll — fits the
+   viewport perfectly.
+   ============================================================ */
+
+/* ---------- Menu Button (in navbar) ---------- */
+.menu-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.55rem 1.1rem 0.55rem 1.3rem;
+  border-radius: 9999px;
+  border: 1px solid var(--glass-border-strong);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: var(--transition-fast);
+  overflow: hidden;
+}
+
+/* subtle glow sweep on hover */
+.menu-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 0%, rgba(124, 77, 255, 0.25) 50%, transparent 100%);
+  transform: translateX(-120%);
+  transition: transform 0.6s ease;
+}
+
+.menu-btn:hover {
+  border-color: var(--brand-500);
+  background: rgba(124, 77, 255, 0.12);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(124, 77, 255, 0.25);
+}
+
+.menu-btn:hover::before {
+  transform: translateX(120%);
+}
+
+.menu-btn__label {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  position: relative;
+  z-index: 1;
+}
+
+.menu-btn__icon {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  width: 22px;
+  height: 14px;
+}
+
+.menu-btn__line {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--text-primary);
+  border-radius: 2px;
+  transition: transform 0.35s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.3s ease;
+}
+
+/* Animate the two lines into an X when menu is open */
+body.menu-open .menu-btn__line:nth-child(1) {
+  transform: translateY(4px) rotate(45deg);
+}
+
+body.menu-open .menu-btn__line:nth-child(2) {
+  transform: translateY(-4px) rotate(-45deg);
+}
+
+/* Hide the navbar MENU button once the overlay is open */
+body.menu-open .menu-btn {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.9);
+}
+
+/* ---------- Fullscreen Overlay ---------- */
+.fullscreen-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, rgba(10, 10, 18, 0.98) 0%, rgba(17, 17, 29, 0.99) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+
+  /* Hidden / closed state */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-100%);
+  transition:
+    opacity 0.5s ease,
+    transform 0.6s cubic-bezier(0.76, 0, 0.24, 1),
+    visibility 0s linear 0.6s;
+}
+
+/* Open state */
+.fullscreen-menu.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition:
+    opacity 0.4s ease,
+    transform 0.6s cubic-bezier(0.76, 0, 0.24, 1),
+    visibility 0s linear 0s;
+}
+
+/* Decorative glow blobs */
+.fullscreen-menu::before,
+.fullscreen-menu::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.35;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+
+.fullscreen-menu::before {
+  width: 420px;
+  height: 420px;
+  background: var(--brand-500);
+  top: -120px;
+  right: -80px;
+}
+
+.fullscreen-menu::after {
+  width: 360px;
+  height: 360px;
+  background: var(--brand-700);
+  bottom: -100px;
+  left: -80px;
+}
+
+.fullscreen-menu.is-open::before,
+.fullscreen-menu.is-open::after {
+  opacity: 0.5;
+}
+
+/* ---------- Inner Layout (no scroll, fits viewport) ---------- */
+.fullscreen-menu__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.25rem 1.5rem 2rem;
+  /* No scrolling — content fits the viewport */
+  overflow: hidden;
+}
+
+/* ---------- Top Bar ---------- */
+.fullscreen-menu__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 4rem;
+  flex-shrink: 0;
+  opacity: 0;
+  transform: translateY(-20px);
+  transition: opacity 0.5s ease 0.2s, transform 0.5s ease 0.2s;
+}
+
+.fullscreen-menu.is-open .fullscreen-menu__top {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.menu-close {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 1.1rem 0.55rem 1.3rem;
+  border-radius: 9999px;
+  border: 1px solid var(--glass-border-strong);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: var(--transition-fast);
+  overflow: hidden;
+}
+
+.menu-close::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 0%, rgba(124, 77, 255, 0.25) 50%, transparent 100%);
+  transform: translateX(-120%);
+  transition: transform 0.6s ease;
+}
+
+.menu-close:hover {
+  border-color: var(--brand-500);
+  background: rgba(124, 77, 255, 0.12);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(124, 77, 255, 0.25);
+}
+
+.menu-close:hover::before {
+  transform: translateX(120%);
+}
+
+.menu-close__label {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  position: relative;
+  z-index: 1;
+}
+
+.menu-close svg {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- Big Nav Links ---------- */
+.fullscreen-menu__nav {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.15rem;
+  padding: 0.5rem 0;
+  min-height: 0;
+}
+
+.menu-link {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 1.25rem;
+  padding: 0.35rem 0.25rem;
+  text-decoration: none;
+  color: var(--text-primary);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+
+  /* Staggered entrance */
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.3s ease,
+    padding-left 0.3s ease;
+  transition-delay: calc(0.15s + var(--i) * 0.08s);
+}
+
+.fullscreen-menu.is-open .menu-link {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.menu-link__index {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--brand-400);
+  letter-spacing: 0.1em;
+  flex-shrink: 0;
+  transition: color 0.3s ease;
+}
+
+.menu-link__text {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 7vw, 4rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  background: linear-gradient(90deg, #ffffff 0%, rgba(231, 231, 240, 0.7) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  transition: background 0.3s ease;
+}
+
+.menu-link:hover {
+  padding-left: 1.25rem;
+}
+
+.menu-link:hover .menu-link__text {
+  background: linear-gradient(90deg, var(--brand-300) 0%, var(--brand-500) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.menu-link:hover .menu-link__index {
+  color: var(--brand-300);
+}
+
+/* CTA link accent */
+.menu-link--cta .menu-link__text {
+  background: linear-gradient(90deg, var(--brand-300) 0%, var(--brand-500) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+/* ---------- Lock body scroll when open ---------- */
+body.menu-open {
+  overflow: hidden;
+}
+
+/* ---------- Responsive ---------- */
+@media (min-width: 768px) {
+  .fullscreen-menu__inner {
+    padding: 1.5rem 2rem 2.5rem;
+  }
+
+  .menu-link {
+    padding: 0.5rem 0.5rem;
+  }
+}

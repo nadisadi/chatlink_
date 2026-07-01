@@ -1,0 +1,26 @@
+/* ============================================================
+   ChatLink — FAQ & Avatar Components
+   Accordion behavior + testimonial avatar styling.
+   ============================================================ */
+
+/* ---------- FAQ Accordion ---------- */
+details summary::-webkit-details-marker {
+  display: none;
+}
+
+details[open] .faq-icon {
+  transform: rotate(45deg);
+}
+
+.faq-icon {
+  transition: transform .3s ease;
+}
+
+/* ---------- Avatar ---------- */
+.avatar-img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(124, 77, 255, 0.4);
+}
